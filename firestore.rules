@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email == 'REPLACE_WITH_ADMIN_EMAIL';
+    }
+    match /weddings/main {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+      match /rsvps/{rsvpId} {
+        allow create: if request.resource.data.keys().hasOnly(['name','guests','reply','message','createdAt'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 100
+          && request.resource.data.guests is int
+          && request.resource.data.guests >= 1
+          && request.resource.data.guests <= 10
+          && request.resource.data.reply in ['yes','no'];
+        allow read, update, delete: if isAdmin();
+      }
+    }
+  }
+}
