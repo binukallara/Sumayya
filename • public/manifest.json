@@ -1,9 +1,0 @@
-{
-  "name": "Warmly Invites",
-  "short_name": "Warmly",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#174b35",
-  "theme_color": "#174b35",
-  "description": "A beautiful digital wedding invitation"
-}
