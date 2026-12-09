@@ -1,0 +1,7 @@
+# Firebase App Hosting configuration.
+# Add the NEXT_PUBLIC_FIREBASE_* and NEXT_PUBLIC_ADMIN_EMAIL values
+# in the Firebase App Hosting backend environment configuration.
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  maxInstances: 3
